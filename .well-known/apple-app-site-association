@@ -1,0 +1,28 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "3Q2CW6XXSL.com.khalidsaif.sendhimmissions"
+        ],
+        "components": [
+          {
+            "/": "/SendHimMissions/invite*"
+          },
+          {
+            "/": "/SendHimMissions/m*"
+          },
+          {
+            "/": "/SendHimMissions/done*"
+          }
+        ],
+        "paths": [
+          "/SendHimMissions/invite*",
+          "/SendHimMissions/m*",
+          "/SendHimMissions/done*"
+        ]
+      }
+    ]
+  }
+}

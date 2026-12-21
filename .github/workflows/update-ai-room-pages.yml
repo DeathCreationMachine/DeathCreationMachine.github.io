@@ -1,0 +1,29 @@
+name: update-ai-room-pages
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy pages from ai-room-update.zip
+        run: |
+          curl -fL -o /tmp/ai-room-update.zip https://raw.githubusercontent.com/DeathCreationMachine/ai-room-makeover/main/ai-room-update.zip
+          rm -rf /tmp/update && mkdir /tmp/update
+          unzip -o /tmp/ai-room-update.zip -d /tmp/update
+          find /tmp/update -maxdepth 3 -type f | sort
+          SRC=/tmp/update/decor-ai/pages
+          if [ ! -d "$SRC" ]; then SRC=$(find /tmp/update -type d -name pages | head -n 1); fi
+          echo "SRC=$SRC"
+          ls -l "$SRC"
+          cp "$SRC/index.html" ai-room-makeover/index.html
+          cp "$SRC/privacy.html" ai-room-makeover/privacy.html
+          cp "$SRC/terms.html" ai-room-makeover/terms.html
+          grep -i -n "acceptable use" ai-room-makeover/terms.html || echo NO_ACCEPTABLE_USE_FOUND
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-room-makeover/index.html ai-room-makeover/privacy.html ai-room-makeover/terms.html
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "Update AI Room Makeover pages"
+          git push
